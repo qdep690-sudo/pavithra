@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #12131A;
+  --bg-base: #080808;
+  --surface: #141414;
+  --surface-raised: #1F1F1F;
+  --tab-bg: #0B0A09;
+  --tab-line: #3A2F16;
+  --gold: #FFC107;
+  --gold-signal: #FFCF00;
+  --gold-honey: #F2C149;
+  --gold-edge: #6B5512;
+  --gold-champagne-top: #F5E6A8;
+  --gold-champagne-bot: #E2C46E;
+  --text-heading: #FFFFFF;
+  --text-body: #F4F4F4;
+  --text-muted: #DCDCDC;
+  --text-soft: #C9C9C9;
+  --text-subtle: #9A9A9A;
+  --line: #3A3A3D;
+  --line-soft: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-page: var(--bg-page);
+  --color-bg-base: var(--bg-base);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-gold: var(--gold);
+  --color-gold-signal: var(--gold-signal);
+  --color-gold-honey: var(--gold-honey);
+  --color-gold-edge: var(--gold-edge);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-page);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-soft);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: rgba(242, 193, 73, 0.28);
+  color: #FFFFFF;
+}
+
+/* Responsive editorial typography scale matching sandeepdas.academy */
+.type-display {
+  font-size: clamp(2.25rem, 3.4vw + 1rem, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.type-h2 {
+  font-size: clamp(1.85rem, 2.2vw + 0.9rem, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.type-h3 {
+  font-size: clamp(1.25rem, 0.9vw + 0.9rem, 1.5rem);
+  line-height: 1.25;
+}
+
+/* Signature Academy surfaces & buttons */
+@layer components {
+  .card-academy {
+    background: linear-gradient(160deg, #222222 0%, #141414 55%, #0C0C0C 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+  }
+
+  .card-academy-featured {
+    position: relative;
+    background: radial-gradient(circle at 12% 8%, rgba(242, 193, 73, 0.08), transparent 46%),
+      linear-gradient(160deg, #222222 0%, #141414 55%, #0C0C0C 100%);
+    border: 1px solid #6B5512;
+    border-radius: 20px;
+  }
+
+  .card-academy-featured::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(242, 193, 73, 0) 0%,
+      rgba(242, 193, 73, 0.75) 50%,
+      rgba(242, 193, 73, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .gold-hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(242, 193, 73, 0) 0%,
+      rgba(242, 193, 73, 0.75) 50%,
+      rgba(242, 193, 73, 0) 100%
+    );
+  }
+
+  .btn-academy-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 9999px;
+    background: linear-gradient(120deg, #E49312 0%, #F9DB90 50%, #FFB838 100%);
+    color: #080808;
+    font-weight: 600;
+    box-shadow: 0 8px 26px rgba(242, 193, 73, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .btn-academy-primary:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 32px rgba(242, 193, 73, 0.34);
+    transform: translateY(-1px);
+  }
+
+  .btn-academy-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(242, 193, 73, 0.8);
+    color: #F2C149;
+    background: transparent;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-academy-outline:hover {
+    background-color: rgba(242, 193, 73, 0.12);
+    border-color: #FFCF00;
+  }
+
+  .badge-champagne {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 8px;
+    border: 1px solid #C9A84E;
+    background: linear-gradient(180deg, #F5E6A8 0%, #E2C46E 100%);
+    color: #080808;
+    font-weight: 700;
+  }
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+      circle at 74% 42%,
+      rgba(242, 193, 73, 0.16) 0%,
+      rgba(107, 85, 18, 0.09) 38%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #070606 0%, #0D0D11 65%, #12131A 100%);
+}
+
+/* Understated gold underline on text links */
+.link-editorial {
+  position: relative;
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-color: #F2C149;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-editorial:hover::after {
+  transform: scaleX(1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0E13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A3A3D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F2C149;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .link-editorial::after,
+  .btn-academy-primary,
+  .btn-academy-outline {
+    transition: none;
+  }
 }
